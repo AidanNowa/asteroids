@@ -48,7 +48,7 @@ def main():
                 raise SystemExit()
             for shot in shots:
                 if(obj.collision_check(shot)):
-                    obj.kill()
+                    obj.split()
                     shot.kill()
 
         time_passed = clock.tick(60) #pause game loop for 1/60th of a second
