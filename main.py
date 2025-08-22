@@ -40,11 +40,16 @@ def main():
         updateable.update(dt)
         for obj in drawable:
             obj.draw(screen)
+        
 
         for obj in asteroids:
             if(obj.collision_check(player)):
                 print("Game over!")
                 raise SystemExit()
+            for shot in shots:
+                if(obj.collision_check(shot)):
+                    obj.kill()
+                    shot.kill()
 
         time_passed = clock.tick(60) #pause game loop for 1/60th of a second
         dt = time_passed / 1000
