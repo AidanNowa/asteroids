@@ -1,11 +1,19 @@
 import pygame
 from constants import *
+from player import *
+
 def main():
     pygame.init()
     print("Starting Asteroids!")
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+
+    #FPS management vars
+    clock = pygame.time.Clock()
+    dt = 0
+
+    player = Player((SCREEN_WIDTH/2), (SCREEN_HEIGHT/2))
 
     #game loop
     while(1):
@@ -14,9 +22,12 @@ def main():
             if event.type == pygame.QUIT:
                 return
 
+        player.draw(screen)
+
+        time_passed = clock.tick(60) #pause game loop for 1/60th of a second
+        dt = time_passed / 1000
+
         pygame.display.flip() # call last
-
-
 
 if __name__ == "__main__":
     main()
