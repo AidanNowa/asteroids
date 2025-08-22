@@ -22,6 +22,7 @@ def main():
             if event.type == pygame.QUIT:
                 return
 
+        player.update(dt)
         player.draw(screen)
 
         time_passed = clock.tick(60) #pause game loop for 1/60th of a second
